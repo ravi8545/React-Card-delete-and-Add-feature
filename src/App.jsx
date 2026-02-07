@@ -11,7 +11,11 @@ const App = () => {
   const [email, setEmail] = useState("");
   const [url, setUrl] = useState("");
   const [dev, setDev] = useState("");
-  const [allUsers, setUsers] = useState([]);
+
+  //local storage
+  const localData = JSON.parse(localStorage.getItem("allUsers")) || []; //object => JSON
+  
+  const [allUsers, setUsers] = useState(localData);
 
   function formHandler(e) {
     e.preventDefault();
@@ -20,7 +24,9 @@ const App = () => {
     const oldUsers = [...allUsers];
     oldUsers.push({ name, email, url, dev });
     console.log(oldUsers);
+
     setUsers(oldUsers);
+    localStorage.setItem("allUsers", JSON.stringify(oldUsers));
 
     setName("");
     setEmail("");
@@ -29,8 +35,9 @@ const App = () => {
   }
   function deleteHandler(idx) {
     const copyUsers = [...allUsers];
-    copyUsers.splice(idx, 1)
+    copyUsers.splice(idx, 1);
     setUsers(copyUsers);
+    localStorage.setItem("allUsers", JSON.stringify(copyUsers));
   }
 
   return (
@@ -78,10 +85,7 @@ const App = () => {
       {allUsers.map((elem, idx) => {
         return (
           <div className="card" key={idx}>
-            <img
-              src={elem.url}
-              alt=""
-            />
+            <img src={elem.url} alt="" />
             <h1>{elem.name}</h1>
             <h2>{elem.dev}</h2>
             <p>{elem.email}</p>

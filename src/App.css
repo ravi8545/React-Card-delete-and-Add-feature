@@ -48,6 +48,7 @@ form button {
   justify-content: center;
   align-items: center;
   gap: 10px;
+  background-color: blanchedalmond;
 }
 
 img{
@@ -71,9 +72,4 @@ h2{
 
 }
 
-.cards{
-  display: flex;
-  flex-direction: row;
-  gap: 10px;
- 
-}
+
